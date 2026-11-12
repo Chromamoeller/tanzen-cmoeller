@@ -6,7 +6,6 @@ import {
   Heart,
   Sparkles,
   CalendarDays,
-  Sprout,
   Gem,
   Star,
   Mail,
@@ -109,54 +108,6 @@ interface CourseCategory {
 
 export default function Pricing() {
   const categories: CourseCategory[] = [
-    {
-      id: "einsteiger",
-      title: "Einsteiger- & Anfängerkurse",
-      subtitle: "Der perfekte Start ohne Vorkenntnisse",
-      icon: <Sprout className="w-6 h-6" />,
-      badgeBg: "bg-emerald-100",
-      badgeText: "text-emerald-700",
-      accentBg: "bg-emerald-500",
-      accentText: "text-emerald-700",
-      offers: [
-        {
-          id: "gesellschaftstanz-montag",
-          name: "Discofox Anfänger Kurs (Montag)",
-          price: "210 €",
-          duration: "pro Paar · 6x60 Minuten",
-          icon: <CalendarDays className="w-5 h-5" />,
-          features: [
-            "09.11. – 14.12.2026, jeweils 20:30 Uhr",
-            "Für Einsteiger – keine Vorkenntnisse nötig",
-            "Der perfekte Einstieg in den Discofox",
-          ],
-          availability: "few",
-        },
-        {
-          id: "gesellschaftstanz-mittwoch",
-          name: "Discofox für Fortgeschrittene (Mittwoch)",
-          price: "210 €",
-          duration: "pro Paar · 6x60 Minuten",
-          icon: <CalendarDays className="w-5 h-5" />,
-          features: [
-            "11.11. – 16.12.2026, jeweils 20:30 Uhr",
-            "Für Tänzer mit ersten Discofox-Kenntnissen",
-            "Neue Figuren & mehr Variationen",
-          ],
-          availability: "free",
-        },
-      ],
-      // trial: {
-      //   title: "Vorerst eine Probestunde?",
-      //   subtitle: "Jetzt unverbindlich testen!",
-      //   sessions: [
-      //     "Montag, 21.09.2026 · 1x60 Minuten",
-      //     "Mittwoch, 23.09.2026 · 1x60 Minuten",
-      //   ],
-      //   price: "10 €",
-      //   priceNote: "pro Paar",
-      // },
-    },
     {
       id: "weiterfuehrend",
       title: "Weiterführende Kurse",

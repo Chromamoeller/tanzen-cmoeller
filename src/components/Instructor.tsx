@@ -99,7 +99,7 @@ export default function Instructor() {
                 <p className="text-sm text-gray-600">
                   "Jeder Schüler hat seinen eigenen Rhythmus. Meine Aufgabe ist
                   es, dir mit Geduld, Ermutigung und Technik dabei zu helfen,
-                  jede Herrausforderung zu meistern."
+                  jede Herausforderung zu meistern."
                 </p>
               </div>
             </div>

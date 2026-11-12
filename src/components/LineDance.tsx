@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { CalendarDays, Users, Clock, X } from "lucide-react";
-import SommerFlyer from "../assets/LineDanceSommer.jpg";
-import HerbstFlyer from "../assets/LineDanceHerbst.jpg";
+import FlyerKursA from "../assets/LineDanceKursA.jpg";
+import FlyerKursB from "../assets/LineDanceKursB.jpg";
 
 type Availability = "free" | "few" | "full";
 
@@ -9,15 +9,18 @@ interface LineDanceCourse {
   id: string;
   name: string;
   season: string;
-  level: string;
+  level?: string;
+  flyer?: string;
+  weekday: string;
   icon: React.ReactNode;
   dates: string[];
   time: string;
   duration: string;
-  flyer: string;
   color: string;
   availability: Availability;
   note?: string;
+  hint?: string;
+  price?: string;
 }
 
 const availabilityConfig: Record<
@@ -50,7 +53,30 @@ export default function LineDance() {
 
   const courses: LineDanceCourse[] = [
     {
+      id: "kurs-januar",
+      weekday: "Mittwoch",
+      level: "Fortgeschrittene",
+      name: "Kurs Januar",
+      season: "Januar 2027",
+      icon: <Clock className="w-6 h-6" />,
+      dates: [
+        "27.01.2027",
+        "03.02.2027",
+        "17.02.2027",
+        "24.02.2027",
+        "03.03.2027",
+      ],
+      time: "20:30 – 21:30 Uhr",
+      duration: "5x60 Minuten",
+      color: "from-amber-600 to-red-600",
+      availability: "free",
+      hint: "Wichtig: Am 10.02.2027 findet aufgrund der Faschingsferien kein Unterricht statt.",
+      price: "Kursgebühr: 85 € pro Person",
+    },
+    {
       id: "kurs-a",
+      flyer: FlyerKursA,
+      weekday: "Sonntag",
       name: "Kurs A",
       season: "Februar 2027",
       level: "Einsteiger & Wiedereinsteiger",
@@ -64,12 +90,14 @@ export default function LineDance() {
       ],
       time: "19:15 – 20:15 Uhr",
       duration: "5x60 Minuten",
-      flyer: SommerFlyer,
       color: "from-amber-500 to-orange-500",
       availability: "few",
+      price: "Kursgebühr: 85 € pro Person",
     },
     {
       id: "kurs-b",
+      flyer: FlyerKursB,
+      weekday: "Sonntag",
       name: "Kurs B",
       season: "April 2027",
       level: "Fortgeschrittene",
@@ -83,12 +111,13 @@ export default function LineDance() {
       ],
       time: "19:15 – 20:15 Uhr",
       duration: "5x60 Minuten",
-      flyer: SommerFlyer,
       color: "from-orange-500 to-red-500",
       availability: "full",
+      price: "Kursgebühr: 85 € pro Person",
     },
     {
       id: "kurs-c",
+      weekday: "Sonntag",
       name: "Kurs C",
       season: "Juni 2027",
       level: "Einsteiger & Wiedereinsteiger",
@@ -102,13 +131,14 @@ export default function LineDance() {
       ],
       time: "19:15 – 20:15 Uhr",
       duration: "5x60 Minuten",
-      flyer: SommerFlyer,
       color: "from-yellow-600 to-amber-600",
       availability: "free",
+      price: "Kursgebühr: 85 € pro Person",
       note: "Anmeldung noch nicht freigeschaltet.",
     },
     {
       id: "kurs-d",
+      weekday: "Sonntag",
       name: "Kurs D",
       season: "Juni / Juli 2027",
       level: "Fortgeschrittene",
@@ -122,13 +152,14 @@ export default function LineDance() {
       ],
       time: "20:30 – 21:30 Uhr",
       duration: "5x60 Minuten",
-      flyer: SommerFlyer,
       color: "from-red-600 to-orange-700",
       availability: "free",
+      price: "Kursgebühr: 85 € pro Person",
       note: "Anmeldung noch nicht freigeschaltet.",
     },
     {
       id: "kurs-e",
+      weekday: "Sonntag",
       name: "Kurs E",
       season: "Oktober 2027",
       level: "Einsteiger & Wiedereinsteiger",
@@ -142,12 +173,28 @@ export default function LineDance() {
       ],
       time: "19:15 – 20:15 Uhr",
       duration: "5x60 Minuten",
-      flyer: HerbstFlyer,
       color: "from-orange-600 to-red-700",
       availability: "free",
+      price: "Kursgebühr: 85 € pro Person",
       note: "Anmeldung noch nicht freigeschaltet.",
     },
   ];
+
+  const chosen = courses.find((c) => c.id === selectedCourse) ?? courses[0];
+  const courseLabel = `${chosen.name} (${chosen.season}, ${chosen.time})`;
+  const mailSubject = `Anmeldung Line Dance ${courseLabel}`;
+  const mailBody = [
+    "Hallo,",
+    "",
+    `ich möchte mich für folgenden Line-Dance-Kurs anmelden: ${courseLabel}`,
+    `Termine: ${chosen.dates.join(", ")}`,
+    "",
+    "Name:",
+    "",
+  ].join("\r\n");
+  const mailHref = `mailto:tanzen.cmoeller@gmx.de?subject=${encodeURIComponent(
+    mailSubject,
+  )}&body=${encodeURIComponent(mailBody)}`;
 
   return (
     <>
@@ -157,14 +204,14 @@ export default function LineDance() {
       >
         <div className="max-w-[1600px] mx-auto px-6 flex gap-8 items-start">
           <img
-            src={SommerFlyer}
-            alt="Line Dance Sommerkurs Flyer"
-            onClick={() => setPreview(SommerFlyer)}
+            src={FlyerKursA}
+            alt="Line Dance Kurs A Flyer"
+            onClick={() => setPreview(FlyerKursA)}
             className="hidden xl:block w-60 flex-shrink-0 rounded-2xl shadow-xl sticky top-8 cursor-pointer transition-transform duration-300 hover:scale-105"
           />
 
           <div className="flex-1 min-w-0">
-            <div className="text-center mb-16">
+            <div className="text-center mb-12">
               <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
                 Entdecke die Freude am
                 <span className="bg-gradient-to-r from-orange-600 to-red-700 bg-clip-text text-transparent block">
@@ -179,11 +226,11 @@ export default function LineDance() {
               </p>
             </div>
 
-            <div className="flex flex-wrap justify-center gap-8">
+            <div className="flex flex-wrap justify-center gap-6">
               {courses.map((course) => (
                 <div
                   key={course.id}
-                  className={`group relative cursor-pointer transition-all duration-300 w-full md:w-[calc(33.333%-1.334rem)] ${
+                  className={`group relative cursor-pointer transition-all duration-300 w-full md:w-[calc(33.333%-1rem)] ${
                     selectedCourse === course.id
                       ? "scale-105"
                       : "hover:scale-105"
@@ -198,59 +245,73 @@ export default function LineDance() {
                     }`}
                   >
                     <div
-                      className={`bg-gradient-to-r ${course.color} p-6 text-white`}
+                      className={`bg-gradient-to-r ${course.color} p-4 text-white`}
                     >
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="bg-white/20 rounded-full p-3">
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="bg-white/20 rounded-full p-2 [&>svg]:w-5 [&>svg]:h-5">
                           {course.icon}
                         </div>
                         <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setPreview(course.flyer);
-                            }}
-                            className="xl:hidden px-3 py-1 rounded-full text-sm font-medium bg-white/20 hover:bg-white/30 transition-colors"
-                          >
-                            Flyer
-                          </button>
+                          {course.flyer && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setPreview(course.flyer ?? null);
+                              }}
+                              className="xl:hidden px-3 py-1 rounded-full text-sm font-medium bg-white/20 hover:bg-white/30 transition-colors"
+                            >
+                              Flyer
+                            </button>
+                          )}
                           <span className="px-3 py-1 rounded-full text-sm font-medium bg-white/20">
                             {course.season}
                           </span>
                         </div>
                       </div>
 
-                      <h3 className="text-2xl font-bold mb-2">
+                      <h3 className="text-lg font-bold mb-1">
                         {course.name} · {course.time}
                       </h3>
                       <div className="text-white/80 text-sm">
-                        {course.level}
+                        {course.weekday}s
+                        {course.level ? ` · ${course.level}` : ""}
                       </div>
                     </div>
 
-                    <div className="p-6">
-                      <h4 className="font-semibold text-gray-800 mb-4 text-center">
+                    <div className="p-4">
+                      <h4 className="font-semibold text-gray-800 mb-2 text-center">
                         Termine
                       </h4>
-                      <ul className="space-y-3 mb-6">
+                      <ul className="space-y-1 mb-4">
                         {course.dates.map((date, index) => (
                           <li
                             key={index}
-                            className="text-gray-800 text-2xl font-semibold text-center leading-relaxed"
+                            className="text-gray-800 text-lg font-semibold text-center leading-snug"
                           >
                             {date}
                           </li>
                         ))}
                       </ul>
 
-                      <div className="border-t border-gray-100 pt-4 space-y-3">
+                      {course.hint && (
+                        <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-center text-xs font-semibold text-amber-800">
+                          {course.hint}
+                        </p>
+                      )}
+
+                      <div className="border-t border-gray-100 pt-3 space-y-2">
                         <div className="flex items-center justify-center gap-3">
                           <Clock className="w-5 h-5 text-orange-500 flex-shrink-0" />
                           <span className="text-gray-700 text-sm">
                             {course.duration}
                           </span>
                         </div>
+                        {course.price && (
+                          <div className="text-center text-base font-bold text-gray-800">
+                            {course.price}
+                          </div>
+                        )}
                         {course.note ? (
                           <div className="flex items-center justify-center rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-center text-sm font-semibold text-gray-600">
                             {course.note}
@@ -287,7 +348,10 @@ export default function LineDance() {
                 Interesse an einem der Line-Dance-Kurse? Melde dich einfach –
                 die Plätze sind begrenzt.
               </p>
-              <a href="mailto:tanzen.cmoeller@gmx.de?subject=Anmeldung%20Line%20Dance%20Kurs&body=Hallo%2C%0D%0A%0D%0Aich%20m%C3%B6chte%20mich%20f%C3%BCr%20einen%20Line-Dance-Kurs%20anmelden.%0D%0A%0D%0A">
+              <p className="text-base font-semibold text-gray-800 mb-6">
+                Ausgewählter Kurs: {courseLabel}
+              </p>
+              <a href={mailHref}>
                 <button className="px-8 py-3 bg-gradient-to-r from-orange-600 to-red-700 text-white rounded-full font-semibold hover:shadow-lg transition-all duration-200">
                   Hier klicken um dich anzumelden.
                 </button>
@@ -296,9 +360,9 @@ export default function LineDance() {
           </div>
 
           <img
-            src={HerbstFlyer}
-            alt="Line Dance Herbstkurs Flyer"
-            onClick={() => setPreview(HerbstFlyer)}
+            src={FlyerKursB}
+            alt="Line Dance Kurs B Flyer"
+            onClick={() => setPreview(FlyerKursB)}
             className="hidden xl:block w-60 flex-shrink-0 rounded-2xl shadow-xl sticky top-8 cursor-pointer transition-transform duration-300 hover:scale-105"
           />
         </div>
