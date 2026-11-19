@@ -91,7 +91,7 @@ export default function LineDance() {
       time: "19:15 – 20:15 Uhr",
       duration: "5x60 Minuten",
       color: "from-amber-500 to-orange-500",
-      availability: "few",
+      availability: "full",
       price: "Kursgebühr: 85 € pro Person",
     },
     {
