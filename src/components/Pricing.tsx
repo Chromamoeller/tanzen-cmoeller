@@ -10,6 +10,7 @@ import {
   Star,
   Mail,
 } from "lucide-react";
+import FlyerDiscofox from "../assets/FlyerDiscofoxJanuar.webp";
 
 const CONTACT_EMAIL = "tanzen.cmoeller@gmx.de";
 
@@ -82,6 +83,7 @@ interface CourseOffer {
   icon: React.ReactNode;
   features: string[];
   popular?: boolean;
+  flyer?: string;
   availability?: Availability;
 }
 
@@ -131,6 +133,32 @@ export default function Pricing() {
             "Motivation durch die Energie der Gruppe",
           ],
           availability: "few",
+        },
+      ],
+    },
+    {
+      id: "discofox",
+      title: "Discofox",
+      subtitle: "Der nächste Schritt für Discofox-Tänzer",
+      icon: <Sparkles className="w-6 h-6" />,
+      badgeBg: "bg-pink-100",
+      badgeText: "text-pink-700",
+      accentBg: "bg-pink-500",
+      accentText: "text-pink-700",
+      offers: [
+        {
+          id: "df-next-level",
+          flyer: FlyerDiscofox,
+          name: "Discofox Next Level",
+          price: "170 €",
+          duration: "pro Paar · 4x60 Minuten",
+          icon: <CalendarDays className="w-5 h-5" />,
+          features: [
+            "12.01. – 02.02.2027, dienstags 21:15 Uhr",
+            "Für Tänzer mit ersten Discofox-Kenntnissen",
+            "Neue Figuren & mehr Variationen",
+          ],
+          availability: "free",
         },
       ],
     },
@@ -297,6 +325,17 @@ export default function Pricing() {
                           {availabilityConfig[offer.availability].label}
                         </span>
                       </div>
+                    )}
+
+                    {offer.flyer && (
+                      <a
+                        href={offer.flyer}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={`block mb-3 text-center text-sm font-semibold underline ${category.accentText}`}
+                      >
+                        Flyer ansehen
+                      </a>
                     )}
 
                     <a

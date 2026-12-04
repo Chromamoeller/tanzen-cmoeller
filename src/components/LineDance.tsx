@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { CalendarDays, Users, Clock, X } from "lucide-react";
-import FlyerKursA from "../assets/LineDanceKursA.jpg";
-import FlyerKursB from "../assets/LineDanceKursB.jpg";
+import FlyerLineDance from "../assets/FlyerLineDanceJanuar.jpg";
+import FlyerDiscofox from "../assets/FlyerDiscofoxJanuar.webp";
 
 type Availability = "free" | "few" | "full";
 
@@ -53,10 +53,32 @@ export default function LineDance() {
 
   const courses: LineDanceCourse[] = [
     {
+      id: "kurs-dienstag",
+      flyer: FlyerLineDance,
+      weekday: "Dienstag",
+      level: "Einsteiger & Wiedereinsteiger",
+      name: "Kurs Dienstag",
+      season: "Januar 2027",
+      icon: <CalendarDays className="w-6 h-6" />,
+      dates: [
+        "12.01.2027",
+        "19.01.2027",
+        "26.01.2027",
+        "02.02.2027",
+        "16.02.2027",
+      ],
+      time: "20:00 – 21:00 Uhr",
+      duration: "5x60 Minuten",
+      color: "from-red-600 to-amber-600",
+      availability: "free",
+      hint: "Wichtig: Am 09.02.2027 kann kein Unterricht stattfinden.",
+      price: "Kursgebühr: 85 € pro Person",
+    },
+    {
       id: "kurs-januar",
       weekday: "Mittwoch",
       level: "Fortgeschrittene",
-      name: "Kurs Januar",
+      name: "Kurs Mittwoch",
       season: "Januar 2027",
       icon: <Clock className="w-6 h-6" />,
       dates: [
@@ -75,7 +97,6 @@ export default function LineDance() {
     },
     {
       id: "kurs-a",
-      flyer: FlyerKursA,
       weekday: "Sonntag",
       name: "Kurs A",
       season: "Februar 2027",
@@ -96,7 +117,6 @@ export default function LineDance() {
     },
     {
       id: "kurs-b",
-      flyer: FlyerKursB,
       weekday: "Sonntag",
       name: "Kurs B",
       season: "April 2027",
@@ -204,9 +224,9 @@ export default function LineDance() {
       >
         <div className="max-w-[1600px] mx-auto px-6 flex gap-8 items-start">
           <img
-            src={FlyerKursA}
-            alt="Line Dance Kurs A Flyer"
-            onClick={() => setPreview(FlyerKursA)}
+            src={FlyerLineDance}
+            alt="Flyer Line Dance Anfängerkurs ab 12.01."
+            onClick={() => setPreview(FlyerLineDance)}
             className="hidden xl:block w-60 flex-shrink-0 rounded-2xl shadow-xl sticky top-8 cursor-pointer transition-transform duration-300 hover:scale-105"
           />
 
@@ -360,9 +380,9 @@ export default function LineDance() {
           </div>
 
           <img
-            src={FlyerKursB}
-            alt="Line Dance Kurs B Flyer"
-            onClick={() => setPreview(FlyerKursB)}
+            src={FlyerDiscofox}
+            alt="Flyer Discofox Weiterführender Kurs ab 12.01."
+            onClick={() => setPreview(FlyerDiscofox)}
             className="hidden xl:block w-60 flex-shrink-0 rounded-2xl shadow-xl sticky top-8 cursor-pointer transition-transform duration-300 hover:scale-105"
           />
         </div>
@@ -383,7 +403,7 @@ export default function LineDance() {
           </button>
           <img
             src={preview}
-            alt="Line Dance Flyer Vorschau"
+            alt="Flyer Vorschau"
             onClick={(e) => e.stopPropagation()}
             className="max-h-[90vh] max-w-[90vw] rounded-2xl shadow-2xl object-contain cursor-default"
           />
