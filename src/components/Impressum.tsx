@@ -2,21 +2,21 @@ import { ArrowLeft } from "lucide-react";
 
 export default function Impressum() {
   return (
-    <section className="py-16 bg-white min-h-screen">
+    <section className="py-20 md:py-28 bg-paper min-h-screen">
       <div className="max-w-3xl mx-auto px-6">
         <a
           href="#"
-          className="inline-flex items-center gap-2 text-purple-600 hover:text-purple-800 transition-colors mb-8"
+          className="inline-flex items-center gap-2 text-wine hover:text-wine-deep transition-colors mb-8"
         >
           <ArrowLeft className="w-4 h-4" />
           Zurück zur Startseite
         </a>
 
-        <h1 className="text-4xl font-bold text-gray-800 mb-8">Impressum</h1>
+        <h1 className="font-display text-5xl font-light text-ink mb-8">Impressum</h1>
 
-        <div className="space-y-8 text-gray-700 leading-relaxed">
+        <div className="space-y-8 text-ink-soft leading-relaxed">
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-3">
+            <h2 className="font-display text-2xl font-normal text-ink mb-3">
               Angaben gemäß § 5 DDG
             </h2>
             <p>
@@ -34,14 +34,14 @@ export default function Impressum() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-3">Kontakt</h2>
+            <h2 className="font-display text-2xl font-normal text-ink mb-3">Kontakt</h2>
             <p>
               Telefon / WhatsApp: 0151&nbsp;40144251
               <br />
               E-Mail:{" "}
               <a
                 href="mailto:tanzen.cmoeller@gmx.de"
-                className="text-purple-600 hover:underline"
+                className="text-wine hover:underline"
               >
                 tanzen.cmoeller@gmx.de
               </a>
@@ -49,7 +49,7 @@ export default function Impressum() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-3">
+            <h2 className="font-display text-2xl font-normal text-ink mb-3">
               Berufshaftpflichtversicherung
             </h2>
             <p>
@@ -63,7 +63,7 @@ export default function Impressum() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-3">
+            <h2 className="font-display text-2xl font-normal text-ink mb-3">
               Redaktionell verantwortlich
             </h2>
             <p>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:</p>
@@ -77,7 +77,7 @@ export default function Impressum() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-3">
+            <h2 className="font-display text-2xl font-normal text-ink mb-3">
               Verbraucherstreitbeilegung / Universalschlichtungsstelle
             </h2>
             <p>
@@ -88,7 +88,7 @@ export default function Impressum() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-3">
+            <h2 className="font-display text-2xl font-normal text-ink mb-3">
               Haftung für Inhalte
             </h2>
             <p>
@@ -110,7 +110,7 @@ export default function Impressum() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-3">
+            <h2 className="font-display text-2xl font-normal text-ink mb-3">
               Haftung für Links
             </h2>
             <p>
@@ -132,7 +132,7 @@ export default function Impressum() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-3">
+            <h2 className="font-display text-2xl font-normal text-ink mb-3">
               Urheberrecht
             </h2>
             <p>

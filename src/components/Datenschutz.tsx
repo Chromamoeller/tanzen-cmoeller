@@ -2,23 +2,23 @@ import { ArrowLeft } from "lucide-react";
 
 export default function Datenschutz() {
   return (
-    <section className="py-16 bg-white min-h-screen">
+    <section className="py-20 md:py-28 bg-paper min-h-screen">
       <div className="max-w-3xl mx-auto px-6">
         <a
           href="#"
-          className="inline-flex items-center gap-2 text-purple-600 hover:text-purple-800 transition-colors mb-8"
+          className="inline-flex items-center gap-2 text-wine hover:text-wine-deep transition-colors mb-8"
         >
           <ArrowLeft className="w-4 h-4" />
           Zurück zur Startseite
         </a>
 
-        <h1 className="text-4xl font-bold text-gray-800 mb-8">
+        <h1 className="font-display text-5xl font-light text-ink mb-8">
           Datenschutzerklärung
         </h1>
 
-        <div className="space-y-8 text-gray-700 leading-relaxed">
+        <div className="space-y-8 text-ink-soft leading-relaxed">
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-3">
+            <h2 className="font-display text-2xl font-normal text-ink mb-3">
               1. Verantwortlicher
             </h2>
             <p>
@@ -40,7 +40,7 @@ export default function Datenschutz() {
               E-Mail:{" "}
               <a
                 href="mailto:tanzen.cmoeller@gmx.de"
-                className="text-purple-600 hover:underline"
+                className="text-wine hover:underline"
               >
                 tanzen.cmoeller@gmx.de
               </a>
@@ -48,7 +48,7 @@ export default function Datenschutz() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-3">
+            <h2 className="font-display text-2xl font-normal text-ink mb-3">
               2. Allgemeine Hinweise
             </h2>
             <p>
@@ -61,7 +61,7 @@ export default function Datenschutz() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-3">
+            <h2 className="font-display text-2xl font-normal text-ink mb-3">
               3. Hosting
             </h2>
             <p>
@@ -96,7 +96,7 @@ export default function Datenschutz() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-3">
+            <h2 className="font-display text-2xl font-normal text-ink mb-3">
               4. Server-Logfiles
             </h2>
             <p>
@@ -123,7 +123,7 @@ export default function Datenschutz() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-3">
+            <h2 className="font-display text-2xl font-normal text-ink mb-3">
               5. Kontaktaufnahme
             </h2>
             <p>
@@ -156,7 +156,7 @@ export default function Datenschutz() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-3">
+            <h2 className="font-display text-2xl font-normal text-ink mb-3">
               6. Kommunikation über WhatsApp
             </h2>
             <p>
@@ -175,7 +175,7 @@ export default function Datenschutz() {
                 href="https://www.whatsapp.com/legal/privacy-policy-eea"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-purple-600 hover:underline break-words"
+                className="text-wine hover:underline break-words"
               >
                 https://www.whatsapp.com/legal/privacy-policy-eea
               </a>
@@ -186,7 +186,7 @@ export default function Datenschutz() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-3">
+            <h2 className="font-display text-2xl font-normal text-ink mb-3">
               7. Google Fonts
             </h2>
             <p>
@@ -218,7 +218,7 @@ export default function Datenschutz() {
                 href="https://developers.google.com/fonts/faq"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-purple-600 hover:underline break-words"
+                className="text-wine hover:underline break-words"
               >
                 https://developers.google.com/fonts/faq
               </a>{" "}
@@ -227,7 +227,7 @@ export default function Datenschutz() {
                 href="https://policies.google.com/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-purple-600 hover:underline break-words"
+                className="text-wine hover:underline break-words"
               >
                 https://policies.google.com/privacy
               </a>
@@ -236,7 +236,7 @@ export default function Datenschutz() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-3">
+            <h2 className="font-display text-2xl font-normal text-ink mb-3">
               8. Verlinkung auf soziale Netzwerke
             </h2>
             <p>
@@ -252,7 +252,7 @@ export default function Datenschutz() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-3">
+            <h2 className="font-display text-2xl font-normal text-ink mb-3">
               9. SSL- bzw. TLS-Verschlüsselung
             </h2>
             <p>
@@ -265,7 +265,7 @@ export default function Datenschutz() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-3">
+            <h2 className="font-display text-2xl font-normal text-ink mb-3">
               10. Ihre Rechte
             </h2>
             <p>
@@ -296,7 +296,7 @@ export default function Datenschutz() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-3">
+            <h2 className="font-display text-2xl font-normal text-ink mb-3">
               11. Beschwerderecht bei der Aufsichtsbehörde
             </h2>
             <p>
@@ -315,7 +315,7 @@ export default function Datenschutz() {
                 href="https://www.lda.bayern.de"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-purple-600 hover:underline"
+                className="text-wine hover:underline"
               >
                 www.lda.bayern.de
               </a>
@@ -323,7 +323,7 @@ export default function Datenschutz() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-3">
+            <h2 className="font-display text-2xl font-normal text-ink mb-3">
               12. Aktualität und Änderung dieser Datenschutzerklärung
             </h2>
             <p>
@@ -332,7 +332,7 @@ export default function Datenschutz() {
               gesetzlicher bzw. behördlicher Vorgaben kann es notwendig werden,
               diese Datenschutzerklärung zu ändern.
             </p>
-            <p className="mt-4 text-sm text-gray-500">Stand: Juli 2026</p>
+            <p className="mt-4 text-sm text-ink-mute">Stand: Juli 2026</p>
           </div>
         </div>
       </div>

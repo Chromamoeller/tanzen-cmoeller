@@ -1,129 +1,118 @@
-import React from "react";
-import { Award, Globe, Music, Heart } from "lucide-react";
 import MyPic from "../assets/ChrisSW.jpg";
+import SectionHeading from "./SectionHeading";
+import { privateLessonMail } from "../lib/contact";
+import { ArrowRight } from "lucide-react";
+
+const pillars = [
+  {
+    title: "Ausbildung",
+    lines: [
+      "Erste Tanzerfahrung mit 15 Jahren",
+      "DTSA-Abzeichen in Bronze, Silber und Gold",
+      "Abgeschlossene Ausbildung im Berufsverband Deutscher Tanzlehrer",
+    ],
+  },
+  {
+    title: "Sprache",
+    lines: [
+      "Unterricht auf Deutsch und Englisch",
+      "Technik, die man versteht – Körpersprache inklusive",
+    ],
+  },
+  {
+    title: "Schwerpunkte",
+    lines: [
+      "Standard und Latein",
+      "Vorbereitung auf den Hochzeitstanz",
+      "Anfängerfreundlich und motivierend",
+    ],
+  },
+];
 
 export default function Instructor() {
   return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Image */}
-          <div className="relative">
-            <div className="relative overflow-hidden rounded-2xl">
-              <img
-                src={MyPic}
-                alt="Elena Rossi - Professional Dance Instructor"
-                className="w-full h-[600px] object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-purple-900/30 to-transparent"></div>
+    <section id="ueber-mich" className="scroll-mt-16 bg-sand py-24 md:py-36">
+      <div className="mx-auto max-w-7xl px-6 md:px-10">
+        <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-20">
+          {/* Portrait */}
+          <div className="lg:col-span-5 reveal">
+            <div className="lg:sticky lg:top-28">
+              <div className="relative">
+                <img
+                  src={MyPic}
+                  alt="Porträt von Tanzlehrer Christian Möller mit Hut"
+                  className="relative z-10 aspect-[4/5] w-full object-cover grayscale"
+                />
+                <div className="absolute -bottom-5 -right-5 hidden h-full w-full border border-wine/40 md:block -z-0 pointer-events-none" />
+              </div>
+              <p className="mt-6 eyebrow text-[10px] text-ink-mute">
+                Christian Möller · Tanzlehrer BDT · Neuried
+              </p>
             </div>
           </div>
 
-          {/* Content */}
-          <div className="space-y-8">
-            <div>
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
-                Triff Deinen
-                <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent block">
-                  Tanzlehrer
+          {/* Text */}
+          <div className="lg:col-span-7">
+            <SectionHeading
+              number="02"
+              label="Über mich"
+              title={
+                <>
+                  Tanzen ist für mich
+                  <br />
+                  <span className="italic text-wine">kein Beruf, sondern Herzblut.</span>
+                </>
+              }
+            />
+
+            <div className="reveal space-y-6 text-lg leading-relaxed text-ink-soft">
+              <p>
+                <span className="float-left mr-3 mt-1 font-display text-7xl leading-[0.8] text-wine">
+                  S
                 </span>
-              </h2>
-              <h3 className="text-2xl font-semibold text-gray-700 mb-6">
-                Christian Möller
-              </h3>
-              <p className="text-lg text-gray-600 leading-relaxed">
-                Tanzen ist für mich mehr als ein Beruf – es ist meine
-                Leidenschaft, die ich seit über 15 Jahren mit Herzblut
-                weitergebe. In jeder Stunde bringe ich mein Fachwissen und echte
-                Freude daran mit, Menschen auf ihrem ganz eigenen Weg zu
-                begleiten – unabhängig davon, wo sie gerade stehen. Mir ist
-                wichtig, dass du dich bei mir wohlfühlst und den Raum bekommst,
-                dich in deinem eigenen Tempo zu entfalten. Genau dieses
+                eit über 15 Jahren gebe ich meine Leidenschaft weiter. In jeder
+                Stunde bringe ich mein Fachwissen und echte Freude daran mit,
+                Menschen auf ihrem ganz eigenen Weg zu begleiten – unabhängig
+                davon, wo sie gerade stehen.
+              </p>
+              <p>
+                Mir ist wichtig, dass du dich bei mir wohlfühlst und den Raum
+                bekommst, dich in deinem eigenen Tempo zu entfalten. Genau dieses
                 Vertrauen in die eigenen Fähigkeiten – und die Freude am Tanzen,
                 die bleibt – möchte ich dir mit auf den Weg geben.
               </p>
             </div>
 
-            {/* Credentials */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-6 border border-purple-100">
-                <div className="flex items-center gap-3 mb-3">
-                  <Award className="w-6 h-6 text-purple-600" />
-                  <h4 className="font-semibold text-gray-800">
-                    Erste Tanzerfahrung mit 15 Jahren
-                  </h4>
-                </div>
-                <ul className="space-y-2 text-sm text-gray-600">
-                  <li>• DTSA Abzeichen in Bronze Silber und Gold</li>
-                  <li>
-                    • Abgeschlossene Ausbildung im Berufsverband Deutscher
-                    Tanzlehrer
-                  </li>
-                </ul>
-              </div>
+            <blockquote className="reveal my-16 border-y border-ink/15 py-10">
+              <p className="font-display text-3xl md:text-4xl font-light italic leading-snug text-ink">
+                „Jeder Schüler hat seinen eigenen Rhythmus. Meine Aufgabe ist es,
+                dir mit Geduld, Ermutigung und Technik dabei zu helfen, jede
+                Herausforderung zu meistern.“
+              </p>
+              <footer className="mt-6 eyebrow text-[10px] text-wine">
+                Meine Tanz-Philosophie
+              </footer>
+            </blockquote>
 
-              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-100">
-                <div className="flex items-center gap-3 mb-3">
-                  <Globe className="w-6 h-6 text-blue-600" />
-                  <h4 className="font-semibold text-gray-800">
-                    Tanz kennt keine Sprachbarrieren
-                  </h4>
+            <div className="reveal grid grid-cols-1 gap-10 sm:grid-cols-3">
+              {pillars.map((p) => (
+                <div key={p.title}>
+                  <h3 className="mb-4 font-display text-xl italic text-ink">{p.title}</h3>
+                  <ul className="space-y-2 text-sm leading-relaxed text-ink-soft">
+                    {p.lines.map((l) => (
+                      <li key={l} className="border-t border-ink/10 pt-2">
+                        {l}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="space-y-2 text-sm text-gray-600">
-                  <li>• Unterricht auf Deutsch und Englisch</li>
-                  <li>• Technik, die man versteht – Körpersprache inklusive</li>
-                </ul>
-              </div>
-
-              <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-6 border border-green-100">
-                <div className="flex items-center gap-3 mb-3">
-                  <Music className="w-6 h-6 text-green-600" />
-                  <h4 className="font-semibold text-gray-800">
-                    Spezifikationen
-                  </h4>
-                </div>
-                <ul className="space-y-2 text-sm text-gray-600">
-                  <li>• Standard und Latein</li>
-                  <li>• Vorbereitung auf den Hochzeitstanz</li>
-                  <li>• Anfängerfreundlich und motivierend</li>
-                </ul>
-              </div>
-
-              <div className="bg-gradient-to-br from-pink-50 to-rose-50 rounded-xl p-6 border border-pink-100">
-                <div className="flex items-center gap-3 mb-3">
-                  <Heart className="w-6 h-6 text-pink-600" />
-                  <h4 className="font-semibold text-gray-800">
-                    Tanz-Philosophie
-                  </h4>
-                </div>
-                <p className="text-sm text-gray-600">
-                  "Jeder Schüler hat seinen eigenen Rhythmus. Meine Aufgabe ist
-                  es, dir mit Geduld, Ermutigung und Technik dabei zu helfen,
-                  jede Herausforderung zu meistern."
-                </p>
-              </div>
+              ))}
             </div>
 
-            {/* Testimonial */}
-            {/* <div className="bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl p-8 text-white">
-              <div className="mb-4">
-                <div className="flex text-yellow-300 mb-2">
-                  {[...Array(5)].map((_, i) => (
-                    <span key={i} className="text-xl">
-                      ★
-                    </span>
-                  ))}
-                </div>
-                <p className="text-lg italic mb-4">
-                  "Elena transformed my confidence completely. I went from being
-                  terrified of dancing to absolutely loving it. Her patience and
-                  expertise make all the difference."
-                </p>
-                <div className="text-sm opacity-90">
-                  — Sarah M., Wedding Dance Student
-                </div>
-              </div>
-            </div> */}
+            <a href={privateLessonMail} className="reveal btn-wine mt-14">
+              Lerne mich in einer Privatstunde kennen
+              <ArrowRight className="h-4 w-4" />
+            </a>
           </div>
         </div>
       </div>
