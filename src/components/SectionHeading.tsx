@@ -1,54 +1,46 @@
 import React from "react";
 
+const dotColor = {
+  coral: "bg-coral-bright",
+  sun: "bg-sun",
+  mint: "bg-mint-bright",
+  lilac: "bg-lilac-bright",
+};
+
 interface Props {
   number: string;
   label: string;
   title: React.ReactNode;
   intro?: React.ReactNode;
-  tone?: "light" | "dark";
+  accent?: keyof typeof dotColor;
   align?: "left" | "center";
 }
 
-/** Einheitlicher Sektionskopf: Nummer · Rubrik, große Serifen-Headline, kurzer Einleitungstext. */
+/** Sektionskopf: Sticker mit Nummer, große freundliche Headline, kurzer Einleitungstext. */
 export default function SectionHeading({
   number,
   label,
   title,
   intro,
-  tone = "light",
+  accent = "coral",
   align = "left",
 }: Props) {
-  const dark = tone === "dark";
+  const center = align === "center";
   return (
-    <header
-      className={`reveal mb-14 md:mb-20 ${
-        align === "center" ? "text-center mx-auto" : ""
-      } max-w-3xl`}
-    >
-      <div
-        className={`eyebrow mb-6 flex items-center gap-4 ${
-          align === "center" ? "justify-center" : ""
-        } ${dark ? "text-gold-light" : "text-wine"}`}
-      >
-        <span className="font-display text-sm normal-case tracking-normal italic">
+    <header className={`reveal mb-12 md:mb-16 max-w-3xl ${center ? "mx-auto text-center" : ""}`}>
+      <span className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-sm font-bold text-ink shadow-soft">
+        <span
+          className={`flex h-7 w-7 items-center justify-center rounded-full text-xs text-ink ${dotColor[accent]}`}
+        >
           {number}
         </span>
-        <span className={`h-px w-10 ${dark ? "bg-gold-light/60" : "bg-wine/40"}`} />
-        <span>{label}</span>
-      </div>
-      <h2
-        className={`font-display text-4xl md:text-6xl font-light leading-[1.05] tracking-tight ${
-          dark ? "text-paper" : "text-ink"
-        }`}
-      >
+        {label}
+      </span>
+      <h2 className="font-display text-[2.6rem] font-extrabold leading-[1.02] tracking-tight text-ink md:text-6xl">
         {title}
       </h2>
       {intro && (
-        <p
-          className={`mt-6 text-lg leading-relaxed ${
-            dark ? "text-paper/70" : "text-ink-soft"
-          }`}
-        >
+        <p className={`mt-5 text-lg leading-relaxed text-ink-soft md:text-xl ${center ? "mx-auto max-w-2xl" : "max-w-2xl"}`}>
           {intro}
         </p>
       )}
