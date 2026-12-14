@@ -9,28 +9,15 @@ const links = [
 ];
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
 
-  const solid = scrolled || open;
-
+  // Immer dunkel hinterlegt, damit die Links auch über dem Hero-Foto lesbar sind.
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
-        solid ? "border-b border-gold/15 bg-night/90 backdrop-blur-md" : "bg-transparent"
-      }`}
-    >
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-gold/15 bg-night/95 backdrop-blur-md">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-10">
         <a href="#top" onClick={() => setOpen(false)} className="group flex items-center gap-4">
           <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/60 font-serif text-lg italic text-gold transition-colors group-hover:bg-gold group-hover:text-night">
