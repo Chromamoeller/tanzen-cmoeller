@@ -1,22 +1,19 @@
 import { Availability, availabilityLabel } from "../data/courses";
 
-const style: Record<Availability, { pill: string; dot: string }> = {
-  free: { pill: "bg-mint-soft text-mint", dot: "bg-mint" },
-  few: { pill: "bg-sun-soft text-[#9A6A00]", dot: "bg-sun" },
-  full: { pill: "bg-coral-soft text-coral", dot: "bg-coral" },
+const dot: Record<Availability, string> = {
+  free: "bg-emerald-400",
+  few: "bg-gold",
+  full: "bg-wine-light",
 };
 
 export default function AvailabilityBadge({ value }: { value: Availability }) {
-  const s = style[value];
   return (
-    <span
-      className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-bold ${s.pill}`}
-    >
-      <span className="relative flex h-2.5 w-2.5">
+    <span className="inline-flex items-center gap-2.5 whitespace-nowrap text-[11px] uppercase tracking-[0.2em] text-ivory-soft">
+      <span className="relative flex h-2 w-2">
         {value !== "full" && (
-          <span className={`absolute inline-flex h-full w-full rounded-full opacity-50 motion-safe:animate-ping ${s.dot}`} />
+          <span className={`absolute inline-flex h-full w-full rounded-full opacity-60 motion-safe:animate-ping ${dot[value]}`} />
         )}
-        <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${s.dot}`} />
+        <span className={`relative inline-flex h-2 w-2 rounded-full ${dot[value]}`} />
       </span>
       {availabilityLabel[value]}
     </span>

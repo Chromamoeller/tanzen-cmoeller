@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
 
 const links = [
-  { href: "#taenze", label: "Tänze", dot: "bg-sun" },
-  { href: "#ueber-mich", label: "Über mich", dot: "bg-lilac-bright" },
-  { href: "#kurse", label: "Kurse", dot: "bg-mint-bright" },
-  { href: "#linedance", label: "Line Dance", dot: "bg-coral-bright" },
-  { href: "#kontakt", label: "Kontakt", dot: "bg-ink" },
+  { href: "#ueber-mich", label: "Über mich" },
+  { href: "#taenze", label: "Repertoire" },
+  { href: "#kurse", label: "Kurse" },
+  { href: "#linedance", label: "Line Dance" },
+  { href: "#kontakt", label: "Kontakt" },
 ];
 
 export default function Nav() {
@@ -14,7 +13,7 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -24,69 +23,78 @@ export default function Nav() {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
 
+  const solid = scrolled || open;
+
   return (
-    <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 md:px-6 md:pt-4">
-      <nav
-        className={`mx-auto flex max-w-6xl items-center justify-between rounded-full py-2 pl-5 pr-2 transition-all duration-300 ${
-          scrolled || open ? "bg-white/95 shadow-soft backdrop-blur" : "bg-white/70 backdrop-blur"
-        }`}
-      >
-        <a href="#top" onClick={() => setOpen(false)} className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-coral font-display text-sm font-extrabold text-white">
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
+        solid ? "border-b border-gold/15 bg-night/90 backdrop-blur-md" : "bg-transparent"
+      }`}
+    >
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-10">
+        <a href="#top" onClick={() => setOpen(false)} className="group flex items-center gap-4">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/60 font-serif text-lg italic text-gold transition-colors group-hover:bg-gold group-hover:text-night">
             CM
           </span>
-          <span className="font-display text-lg font-bold tracking-tight text-ink">
-            Christian Möller
-            <span className="hidden sm:inline font-hand text-xl font-bold text-coral"> tanzt</span>
+          <span className="hidden flex-col leading-none sm:flex">
+            <span className="font-serif text-xl text-ivory">Christian Möller</span>
+            <span className="mt-1 text-[10px] uppercase tracking-[0.35em] text-ivory-mute">Tanzlehrer · Neuried</span>
           </span>
         </a>
 
-        <ul className="hidden lg:flex items-center gap-1">
+        <ul className="hidden items-center gap-9 lg:flex">
           {links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className="group flex items-center gap-2 rounded-full px-4 py-2 text-[15px] font-medium text-ink-soft transition-colors hover:bg-cream hover:text-ink"
+                className="relative text-[12px] uppercase tracking-[0.24em] text-ivory-soft transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-gold after:transition-all hover:text-ivory hover:after:w-full"
               >
-                <span className={`h-2 w-2 rounded-full ${l.dot} transition-transform group-hover:scale-150`} />
                 {l.label}
               </a>
             </li>
           ))}
         </ul>
 
-        <a href="#kurse" className="hidden lg:inline-flex btn-coral !px-5 !py-2.5">
-          Jetzt anmelden
+        <a href="#kurse" className="btn-gold hidden !px-6 !py-3 lg:inline-flex">
+          Anmelden
         </a>
 
         <button
           type="button"
-          className="lg:hidden flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white"
+          className="flex h-11 items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-ivory lg:hidden"
           aria-label={open ? "Menü schließen" : "Menü öffnen"}
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
         >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {open ? "Schließen" : "Menü"}
+          <span className="relative block h-3 w-6">
+            <span
+              className={`absolute left-0 h-px w-6 bg-gold transition-all duration-300 ${open ? "top-1.5 rotate-45" : "top-0"}`}
+            />
+            <span
+              className={`absolute left-0 h-px w-6 bg-gold transition-all duration-300 ${open ? "top-1.5 -rotate-45" : "top-3"}`}
+            />
+          </span>
         </button>
       </nav>
 
       {open && (
-        <div className="lg:hidden mx-auto mt-3 max-w-6xl rounded-blob bg-white p-4 shadow-soft animate-fadeIn">
-          <ul className="space-y-1">
-            {links.map((l) => (
-              <li key={l.href}>
+        <div className="h-[calc(100dvh-76px)] overflow-y-auto border-t border-gold/15 bg-night px-6 pb-10 pt-6 animate-fadeIn lg:hidden">
+          <ul>
+            {links.map((l, i) => (
+              <li key={l.href} className="border-b border-ivory/10">
                 <a
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-4 rounded-2xl px-4 py-4 font-display text-2xl font-bold text-ink active:bg-cream"
+                  className="flex items-baseline gap-5 py-5 font-serif text-4xl text-ivory active:text-gold"
                 >
-                  <span className={`h-3 w-3 rounded-full ${l.dot}`} />
+                  <span className="w-6 font-serif text-base italic text-gold">{String(i + 1).padStart(2, "0")}</span>
                   {l.label}
                 </a>
               </li>
             ))}
           </ul>
-          <a href="#kurse" onClick={() => setOpen(false)} className="btn-coral mt-3 w-full">
+          <a href="#kurse" onClick={() => setOpen(false)} className="btn-gold mt-10 w-full">
             Jetzt anmelden
           </a>
         </div>

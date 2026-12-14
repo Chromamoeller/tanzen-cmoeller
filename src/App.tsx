@@ -43,8 +43,8 @@ function App() {
       <Nav />
       <main>
         <Hero />
-        <DanceStyles />
         <Instructor />
+        <DanceStyles />
         <Pricing />
         <LineDance />
       </main>
@@ -54,7 +54,7 @@ function App() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 overflow-y-auto bg-cream animate-fadeIn"
+          className="fixed inset-0 z-50 overflow-y-auto bg-night animate-fadeIn"
           onClick={(e) => {
             // „Zurück“-Links (href="#") innerhalb der Rechtstexte schließen die Ebene
             const a = (e.target as HTMLElement).closest("a");
@@ -68,7 +68,7 @@ function App() {
             type="button"
             onClick={closeLegal}
             aria-label="Schließen"
-            className="fixed right-5 top-5 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white transition-colors hover:bg-coral"
+            className="fixed right-5 top-5 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-gold/50 bg-night text-gold transition-colors hover:bg-gold hover:text-night"
           >
             <X className="h-5 w-5" />
           </button>

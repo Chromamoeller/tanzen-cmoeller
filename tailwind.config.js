@@ -4,66 +4,45 @@ export default {
   theme: {
     extend: {
       colors: {
-        cream: '#FFF7EE',
-        ink: {
-          DEFAULT: '#2A1E3B',
-          soft: '#5E5470',
-          mute: '#8C8399',
+        // Ballsaal bei Nacht: tiefes Schwarz-Aubergine, Elfenbein, Champagner-Gold, Weinrot
+        night: {
+          DEFAULT: '#0F0C10',
+          soft: '#17131A',
+          raise: '#1F1A22',
         },
-        coral: {
-          DEFAULT: '#D63F2A',
-          bright: '#FF6B57',
-          soft: '#FFE3DC',
+        ivory: {
+          DEFAULT: '#F2EADC',
+          soft: '#C9BFB0',
+          mute: '#8D8478',
         },
-        sun: {
-          DEFAULT: '#FFC23C',
-          soft: '#FFF1CC',
+        gold: {
+          DEFAULT: '#C9A86A',
+          light: '#E3CB98',
+          deep: '#9C7F45',
         },
-        mint: {
-          DEFAULT: '#178573',
-          bright: '#4CD3B6',
-          soft: '#D7F4EC',
-        },
-        lilac: {
-          DEFAULT: '#7A5AF0',
-          bright: '#A58BFF',
-          soft: '#ECE6FF',
+        wine: {
+          DEFAULT: '#7E1D2E',
+          light: '#B0364C',
+          deep: '#3A0E17',
         },
       },
       fontFamily: {
-        display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
-        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
-        hand: ['Caveat', 'cursive'],
-      },
-      borderRadius: {
-        blob: '2.5rem',
-      },
-      boxShadow: {
-        soft: '0 20px 50px -20px rgba(42, 30, 59, 0.25)',
-        pop: '0 12px 0 -4px rgba(42, 30, 59, 0.12)',
+        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['Jost', 'system-ui', 'sans-serif'],
       },
       keyframes: {
-        marquee: {
-          '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-50%)' },
-        },
         fadeIn: {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },
         },
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
-        spinSlow: {
-          '100%': { transform: 'rotate(360deg)' },
+        slowZoom: {
+          '0%': { transform: 'scale(1.08)' },
+          '100%': { transform: 'scale(1)' },
         },
       },
       animation: {
-        marquee: 'marquee 35s linear infinite',
-        fadeIn: 'fadeIn 0.3s ease-out',
-        float: 'float 6s ease-in-out infinite',
-        spinSlow: 'spinSlow 18s linear infinite',
+        fadeIn: 'fadeIn 0.4s ease-out',
+        slowZoom: 'slowZoom 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both',
       },
     },
   },

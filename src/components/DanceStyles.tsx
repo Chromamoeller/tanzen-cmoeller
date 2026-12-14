@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown, ArrowRight } from "lucide-react";
+import { Plus } from "lucide-react";
 import WalzPic from "../assets/KIBilder/Walzer.png";
 import TangoPic from "../assets/KIBilder/Tango.png";
 import SalsaPic from "../assets/KIBilder/Chachacha.png";
@@ -11,8 +11,6 @@ interface DanceStyle {
   id: string;
   name: string;
   tag: string;
-  tint: string;
-  tagCls: string;
   description: string;
   image: string;
   characteristics: string[];
@@ -24,8 +22,6 @@ const danceStyles: DanceStyle[] = [
     id: "waltz",
     name: "Walzer",
     tag: "Standard",
-    tint: "bg-lilac-soft",
-    tagCls: "bg-lilac text-white",
     description:
       "Der eleganteste und grundlegendste aller Standardtänze – perfekt für Hochzeiten und festliche Anlässe.",
     image: WalzPic,
@@ -36,8 +32,6 @@ const danceStyles: DanceStyle[] = [
     id: "tango",
     name: "Tango",
     tag: "Standard",
-    tint: "bg-coral-soft",
-    tagCls: "bg-coral text-white",
     description:
       "Leidenschaftlich und dramatisch – der Tango ist ein Tanz der Verbindung und intensiven Ausdruckskraft.",
     image: TangoPic,
@@ -48,8 +42,6 @@ const danceStyles: DanceStyle[] = [
     id: "chachacha",
     name: "Chachacha",
     tag: "Latein",
-    tint: "bg-sun-soft",
-    tagCls: "bg-sun text-ink",
     description:
       "Ein energiegeladener lateinamerikanischer Tanz, der Freude, Rhythmus und lebendige Kultur auf die Tanzfläche bringt.",
     image: SalsaPic,
@@ -60,8 +52,6 @@ const danceStyles: DanceStyle[] = [
     id: "discofox",
     name: "Discofox",
     tag: "Partytanz",
-    tint: "bg-mint-soft",
-    tagCls: "bg-mint text-white",
     description:
       "Aufregend und klassisch – der Discofox ist ideal für geselliges Tanzen und besondere Anlässe.",
     image: FoxPic,
@@ -70,98 +60,129 @@ const danceStyles: DanceStyle[] = [
   },
 ];
 
-function DanceCard({ s, index }: { s: DanceStyle; index: number }) {
-  const [open, setOpen] = useState(false);
+/** Gerahmtes Kunstdruck-Bild (die Illustrationen haben einen hellen Papierton). */
+function Print({ s, className = "" }: { s: DanceStyle; className?: string }) {
   return (
-    <article
-      className={`group flex flex-col overflow-hidden rounded-blob bg-white p-3 shadow-soft transition-transform duration-300 hover:-translate-y-2 ${
-        index % 2 ? "lg:mt-10 hover:rotate-1" : "hover:-rotate-1"
-      }`}
-    >
-      <div className={`relative overflow-hidden rounded-[2rem] ${s.tint}`}>
-        <img
-          src={s.image}
-          alt={`Illustration ${s.name}`}
-          className="aspect-square w-full object-cover mix-blend-multiply transition-transform duration-700 group-hover:scale-110"
-        />
-        <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-bold ${s.tagCls}`}>
-          {s.tag}
-        </span>
-      </div>
-      <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
-        <h3 className="font-display text-3xl font-extrabold tracking-tight text-ink">{s.name}</h3>
-        <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{s.description}</p>
+    <div className={`border border-gold/40 bg-night-raise p-3 md:p-4 ${className}`}>
+      <img src={s.image} alt={`Illustration ${s.name}`} className="aspect-[4/3] w-full object-cover" />
+    </div>
+  );
+}
 
-        {open && (
-          <div className="mt-5 space-y-4 animate-fadeIn">
-            <div>
-              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-ink-mute">Merkmale</p>
-              <ul className="flex flex-wrap gap-1.5">
-                {s.characteristics.map((c) => (
-                  <li key={c} className={`rounded-full px-3 py-1 text-sm font-medium ${s.tint}`}>
-                    {c}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-ink-mute">Was es dir bringt</p>
-              <ul className="space-y-1 text-sm text-ink-soft">
-                {s.benefits.map((b) => (
-                  <li key={b}>✓ {b}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        )}
-
-        <button
-          type="button"
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-          className="mt-auto pt-5 inline-flex items-center gap-1.5 self-start text-sm font-bold text-ink underline decoration-2 underline-offset-4 decoration-sun hover:decoration-coral"
-        >
-          {open ? "Weniger anzeigen" : "Mehr erfahren"}
-          <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} />
-        </button>
+function Details({ s }: { s: DanceStyle }) {
+  return (
+    <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+      <div>
+        <p className="eyebrow mb-4">Merkmale</p>
+        <ul className="space-y-2 text-[15px] text-ivory-soft">
+          {s.characteristics.map((c) => (
+            <li key={c} className="flex gap-3">
+              <span className="mt-[0.7em] h-px w-3 shrink-0 bg-gold/60" />
+              {c}
+            </li>
+          ))}
+        </ul>
       </div>
-    </article>
+      <div>
+        <p className="eyebrow mb-4">Was es dir bringt</p>
+        <ul className="space-y-2 text-[15px] text-ivory-soft">
+          {s.benefits.map((b) => (
+            <li key={b} className="flex gap-3">
+              <span className="mt-[0.7em] h-px w-3 shrink-0 bg-gold/60" />
+              {b}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   );
 }
 
 export default function DanceStyles() {
+  const [active, setActive] = useState(0);
+  const current = danceStyles[active];
+
   return (
-    <section id="taenze" className="panel scroll-mt-24 bg-sun-soft py-20 md:py-28 mt-16">
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
+    <section id="taenze" className="scroll-mt-20 border-t border-gold/15 bg-night-soft py-24 md:py-36">
+      <div className="mx-auto max-w-7xl px-5 md:px-10">
         <SectionHeading
-          number="01"
-          label="Die Tänze"
-          accent="sun"
-          align="center"
+          numeral="II"
+          label="Repertoire"
           title={
             <>
-              Welcher Tanz <span className="mark [--mark:#FFFFFF]">passt zu dir?</span>
+              Welcher Tanz <em className="text-gold-light">passt zu dir?</em>
             </>
           }
-          intro="Jeder Tanz hat seinen eigenen Charakter. Hier sind vier von den zehn Tänzen, die ich unterrichte – klick dich rein und lerne sie kennen."
+          intro="Jeder Tanz hat seinen eigenen Charakter. Vier von den zehn Tänzen, die ich unterrichte – wähle einen aus und lerne ihn kennen."
         />
 
-        <div className="reveal grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {danceStyles.map((s, i) => (
-            <DanceCard key={s.id} s={s} index={i} />
-          ))}
+        <div className="reveal grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-20">
+          {/* Liste der Tänze */}
+          <ol className="border-t border-gold/20 lg:col-span-5">
+            {danceStyles.map((s, i) => {
+              const isActive = i === active;
+              return (
+                <li key={s.id} className="border-b border-gold/20">
+                  <button
+                    type="button"
+                    onClick={() => setActive(i)}
+                    onMouseEnter={() => window.matchMedia("(min-width: 1024px)").matches && setActive(i)}
+                    aria-expanded={isActive}
+                    className="group flex w-full items-baseline gap-5 py-6 text-left md:py-8"
+                  >
+                    <span className={`font-serif text-base italic transition-colors ${isActive ? "text-gold" : "text-ivory-mute"}`}>
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span
+                      className={`flex-1 font-serif text-5xl transition-all duration-500 md:text-6xl ${
+                        isActive ? "translate-x-2 text-ivory" : "text-ivory/40 group-hover:text-ivory/70"
+                      }`}
+                    >
+                      {s.name}
+                    </span>
+                    <span className="hidden text-[11px] uppercase tracking-[0.25em] text-ivory-mute sm:inline">{s.tag}</span>
+                    <Plus
+                      strokeWidth={1.25}
+                      className={`h-5 w-5 self-center text-gold transition-transform duration-500 lg:hidden ${isActive ? "rotate-45" : ""}`}
+                    />
+                  </button>
+
+                  {/* Mobil: Details direkt unter dem Namen */}
+                  {isActive && (
+                    <div className="pb-10 animate-fadeIn lg:hidden">
+                      <Print s={s} />
+                      <p className="mt-6 font-serif text-xl italic leading-snug text-ivory">{s.description}</p>
+                      <div className="mt-8">
+                        <Details s={s} />
+                      </div>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+
+          {/* Desktop: großes Detail-Panel */}
+          <div className="hidden lg:col-span-7 lg:block">
+            <div key={current.id} className="sticky top-28 animate-fadeIn">
+              <Print s={current} />
+              <p className="mt-8 font-serif text-2xl italic leading-snug text-ivory">{current.description}</p>
+              <div className="mt-10">
+                <Details s={current} />
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div className="reveal mt-16 flex flex-col items-center gap-5 rounded-blob bg-white p-8 text-center shadow-soft md:flex-row md:justify-between md:p-10 md:text-left">
+        <div className="reveal mt-24 flex flex-col items-center gap-8 border border-gold/25 px-6 py-12 text-center md:flex-row md:justify-between md:px-12 md:text-left">
           <div>
-            <p className="font-hand text-2xl font-bold text-coral">Noch unsicher?</p>
-            <p className="font-display text-2xl font-bold text-ink md:text-3xl">
+            <p className="eyebrow">Noch unsicher?</p>
+            <p className="mt-3 font-serif text-3xl text-ivory md:text-4xl">
               Finde deinen Lieblingstanz in einer Privatstunde.
             </p>
           </div>
-          <a href={privateLessonMail} className="btn-coral shrink-0">
+          <a href={privateLessonMail} className="btn-gold shrink-0">
             Privatstunde anfragen
-            <ArrowRight className="h-4 w-4" />
           </a>
         </div>
       </div>

@@ -1,114 +1,97 @@
-import { Facebook, Instagram, MapPin, Phone, Mail, ArrowUpRight } from "lucide-react";
-import Squiggle from "./Squiggle";
+import { Facebook, Instagram } from "lucide-react";
 import { ADDRESS, CONTACT_EMAIL, PHONES, SOCIALS, mailto } from "../lib/contact";
 
 const generalMail = mailto("Anfrage Tanzunterricht", ["Hallo,", "", ""]);
 
 export default function Contact() {
   return (
-    <footer id="kontakt" className="scroll-mt-24 px-2 pb-4 pt-4 md:px-4">
-      <div className="relative overflow-hidden rounded-blob bg-ink px-5 py-20 text-white md:px-8 md:py-28 lg:rounded-[3rem]">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-coral-bright/30 blur-3xl" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-10 h-80 w-80 rounded-full bg-lilac-bright/30 blur-3xl" />
+    <footer id="kontakt" className="scroll-mt-20 border-t border-gold/15 bg-night">
+      <div className="mx-auto max-w-7xl px-5 pb-10 pt-24 md:px-10 md:pt-36">
+        <header className="reveal mx-auto max-w-3xl text-center">
+          <p className="eyebrow flex items-center justify-center gap-4">
+            <span className="font-serif text-base italic normal-case tracking-normal text-gold-light">V</span>
+            <span className="h-px w-10 bg-gold/50" />
+            Kontakt
+          </p>
+          <h2 className="mt-6 font-serif text-6xl leading-[1] text-ivory md:text-8xl">
+            Darf ich <em className="text-gold-light">bitten?</em>
+          </h2>
+          <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-ivory-soft">
+            Fragen zu Kursen, Lust auf eine Privatstunde oder euer Hochzeitstanz?
+            Schreib mir eine Mail oder eine WhatsApp – ich melde mich persönlich
+            bei dir.
+          </p>
+          <a href={generalMail} className="btn-gold mt-10">
+            Nachricht schreiben
+          </a>
+        </header>
 
-        <div className="relative mx-auto max-w-6xl">
-          <header className="reveal mx-auto mb-14 max-w-3xl text-center">
-            <span className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-white/10 py-1.5 pl-1.5 pr-4 text-sm font-bold">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-sun text-xs text-ink">05</span>
-              Kontakt
-            </span>
-            <h2 className="font-display text-5xl font-extrabold leading-[1.02] tracking-tight md:text-7xl">
-              Lass uns{" "}
-              <span className="relative inline-block text-sun">
-                tanzen!
-                <Squiggle className="absolute -bottom-3 left-0 h-4 w-full text-coral-bright" />
-              </span>
-            </h2>
-            <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-white/75">
-              Fragen zu Kursen, Lust auf eine Privatstunde oder euer
-              Hochzeitstanz? Schreib mir eine Mail oder eine WhatsApp – ich melde
-              mich persönlich bei dir.
-            </p>
-          </header>
-
-          <div className="reveal grid grid-cols-1 gap-4 md:grid-cols-3">
-            <a href={generalMail} className="group rounded-blob bg-coral p-7 transition-transform duration-300 hover:-translate-y-1.5">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20">
-                <Mail className="h-6 w-6" />
-              </span>
-              <p className="mt-6 text-sm font-bold text-white/80">E-Mail schreiben</p>
-              <p className="mt-1 flex items-center gap-1.5 break-all font-display text-xl font-bold">
-                {CONTACT_EMAIL}
-                <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </p>
+        <div className="reveal mt-24 grid grid-cols-1 border-y border-gold/20 text-center md:grid-cols-3">
+          <div className="py-10 md:px-8">
+            <p className="eyebrow">E-Mail</p>
+            <a href={generalMail} className="mt-3 block break-all font-serif text-2xl text-ivory transition-colors hover:text-gold">
+              {CONTACT_EMAIL}
             </a>
-
-            <div className="rounded-blob bg-sun p-7 text-ink">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/50">
-                <Phone className="h-6 w-6" />
-              </span>
-              <p className="mt-6 text-sm font-bold text-ink/70">Anrufen oder WhatsApp</p>
-              <ul className="mt-1 space-y-0.5">
-                {PHONES.map((p) => (
-                  <li key={p.href}>
-                    <a href={p.href} className="font-display text-xl font-bold underline-offset-4 hover:underline">
-                      {p.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
+          </div>
+          <div className="border-t border-gold/20 py-10 md:border-l md:border-t-0 md:px-8">
+            <p className="eyebrow">Telefon &amp; WhatsApp</p>
+            <ul className="mt-3 space-y-1">
+              {PHONES.map((p) => (
+                <li key={p.href}>
+                  <a href={p.href} className="font-serif text-2xl text-ivory transition-colors hover:text-gold">
+                    {p.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="border-t border-gold/20 py-10 md:border-l md:border-t-0 md:px-8">
+            <p className="eyebrow">Hier tanzen wir</p>
             <a
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`}
               target="_blank"
               rel="noreferrer"
-              className="group rounded-blob bg-lilac p-7 transition-transform duration-300 hover:-translate-y-1.5"
+              className="mt-3 block font-serif text-2xl text-ivory transition-colors hover:text-gold"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20">
-                <MapPin className="h-6 w-6" />
-              </span>
-              <p className="mt-6 text-sm font-bold text-white/80">Hier tanzen wir</p>
-              <p className="mt-1 font-display text-xl font-bold">
-                Eichenstraße 11
-                <br />
-                82061 Neuried
-              </p>
+              Eichenstraße 11
+              <br />
+              82061 Neuried
+            </a>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col items-center gap-8 md:flex-row md:justify-between">
+          <div className="flex items-center gap-3">
+            <a
+              href={SOCIALS.instagram}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 text-gold transition-colors hover:bg-gold hover:text-night"
+            >
+              <Instagram className="h-4 w-4" strokeWidth={1.5} />
+            </a>
+            <a
+              href={SOCIALS.facebook}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 text-gold transition-colors hover:bg-gold hover:text-night"
+            >
+              <Facebook className="h-4 w-4" strokeWidth={1.5} />
             </a>
           </div>
 
-          <div className="mt-16 flex flex-col items-center gap-6 border-t border-white/15 pt-10 md:flex-row md:justify-between">
-            <div className="flex items-center gap-3">
-              <a
-                href={SOCIALS.instagram}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
-                className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-coral-bright"
-              >
-                <Instagram className="h-5 w-5" />
-              </a>
-              <a
-                href={SOCIALS.facebook}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Facebook"
-                className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-lilac-bright"
-              >
-                <Facebook className="h-5 w-5" />
-              </a>
-              <span className="ml-2 font-hand text-2xl font-bold text-sun">Folg mir!</span>
-            </div>
+          <p className="font-serif text-2xl italic text-ivory-mute">Christian Möller · Tanzlehrer</p>
 
-            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-white/60">
-              <span>&copy; {new Date().getFullYear()} Tanzen Christian Möller</span>
-              <a href="#impressum" className="hover:text-white underline-offset-4 hover:underline">
-                Impressum
-              </a>
-              <a href="#datenschutz" className="hover:text-white underline-offset-4 hover:underline">
-                Datenschutz
-              </a>
-            </div>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-[11px] uppercase tracking-[0.2em] text-ivory-mute">
+            <span>&copy; {new Date().getFullYear()}</span>
+            <a href="#impressum" className="transition-colors hover:text-ivory">
+              Impressum
+            </a>
+            <a href="#datenschutz" className="transition-colors hover:text-ivory">
+              Datenschutz
+            </a>
           </div>
         </div>
       </div>
