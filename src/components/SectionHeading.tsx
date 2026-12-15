@@ -1,20 +1,18 @@
 import React from "react";
 
 interface Props {
-  numeral: string;
   label: string;
   title: React.ReactNode;
   intro?: React.ReactNode;
   align?: "left" | "center";
 }
 
-/** Sektionskopf: römische Ziffer, Versal-Label, große Serifen-Headline. */
-export default function SectionHeading({ numeral, label, title, intro, align = "left" }: Props) {
+/** Sektionskopf: Versal-Label, große Serifen-Headline. */
+export default function SectionHeading({ label, title, intro, align = "left" }: Props) {
   const center = align === "center";
   return (
     <header className={`reveal mb-14 max-w-3xl md:mb-20 ${center ? "mx-auto text-center" : ""}`}>
       <p className={`eyebrow flex items-center gap-4 ${center ? "justify-center" : ""}`}>
-        <span className="font-serif text-base italic normal-case tracking-normal text-gold-light">{numeral}</span>
         <span className="h-px w-10 bg-gold/50" />
         {label}
       </p>

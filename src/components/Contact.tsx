@@ -9,7 +9,6 @@ export default function Contact() {
       <div className="mx-auto max-w-7xl px-5 pb-10 pt-24 md:px-10 md:pt-36">
         <header className="reveal mx-auto max-w-3xl text-center">
           <p className="eyebrow flex items-center justify-center gap-4">
-            <span className="font-serif text-base italic normal-case tracking-normal text-gold-light">V</span>
             <span className="h-px w-10 bg-gold/50" />
             Kontakt
           </p>

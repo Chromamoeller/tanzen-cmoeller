@@ -115,7 +115,6 @@ export default function LineDance() {
 
             <div className="lg:col-span-7">
               <SectionHeading
-                numeral="IV"
                 label="Line Dance"
                 title={
                   <>

@@ -4,8 +4,6 @@ import AvailabilityBadge from "./AvailabilityBadge";
 import { courseCategories, CourseOffer } from "../data/courses";
 import { registrationMail } from "../lib/contact";
 
-const numerals = ["i.", "ii.", "iii.", "iv.", "v."];
-
 /** Ein Angebot als Zeile auf der „Karte“: Name – Punktlinie – Preis. */
 function OfferRow({ offer }: { offer: CourseOffer }) {
   return (
@@ -60,7 +58,6 @@ export default function Pricing() {
     <section id="kurse" className="scroll-mt-20 py-24 md:py-36">
       <div className="mx-auto max-w-5xl px-5 md:px-10">
         <SectionHeading
-          numeral="III"
           label="Kurse & Preise"
           align="center"
           title={
@@ -76,8 +73,7 @@ export default function Pricing() {
           {courseCategories.map((category, i) => (
             <div key={category.id} className={i > 0 ? "mt-10 md:mt-14" : ""}>
               <header className="flex flex-col items-center pt-6 text-center">
-                <span className="font-serif text-lg italic text-gold">{numerals[i]}</span>
-                <h3 className="mt-1 font-serif text-4xl text-ivory md:text-5xl">{category.title}</h3>
+                <h3 className="font-serif text-4xl text-ivory md:text-5xl">{category.title}</h3>
                 <p className="mt-2 text-[11px] uppercase tracking-[0.25em] text-ivory-mute">{category.subtitle}</p>
                 <span className="hairline mt-6 w-40" />
               </header>

@@ -12,10 +12,6 @@ const pillars = [
     ],
   },
   {
-    title: "Sprachen",
-    lines: ["Unterricht auf Deutsch und Englisch", "Technik, die man versteht – Körpersprache inklusive"],
-  },
-  {
     title: "Schwerpunkte",
     lines: ["Standard und Latein", "Vorbereitung auf den Hochzeitstanz", "Anfängerfreundlich und motivierend"],
   },
@@ -44,7 +40,6 @@ export default function Instructor() {
 
           <div className="lg:col-span-7">
             <SectionHeading
-              numeral="I"
               label="Über mich"
               title={
                 <>
@@ -78,14 +73,13 @@ export default function Instructor() {
           </div>
         </div>
 
-        <div className="reveal mt-24 grid grid-cols-1 border-t border-gold/20 md:grid-cols-3">
+        <div className="reveal mt-24 grid grid-cols-1 border-t border-gold/20 md:grid-cols-2">
           {pillars.map(({ title, lines }, i) => (
             <div
               key={title}
               className={`py-10 md:px-10 md:py-12 ${i > 0 ? "border-t border-gold/20 md:border-l md:border-t-0" : "md:pl-0"}`}
             >
-              <p className="font-serif text-lg italic text-gold">{["i.", "ii.", "iii."][i]}</p>
-              <h3 className="mt-2 font-serif text-3xl text-ivory">{title}</h3>
+              <h3 className="font-serif text-3xl text-ivory">{title}</h3>
               <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-ivory-soft">
                 {lines.map((l) => (
                   <li key={l} className="flex gap-3">

@@ -106,7 +106,6 @@ export default function DanceStyles() {
     <section id="taenze" className="scroll-mt-20 border-t border-gold/15 bg-night-soft py-24 md:py-36">
       <div className="mx-auto max-w-7xl px-5 md:px-10">
         <SectionHeading
-          numeral="II"
           label="Repertoire"
           title={
             <>
@@ -130,9 +129,6 @@ export default function DanceStyles() {
                     aria-expanded={isActive}
                     className="group flex w-full items-baseline gap-5 py-6 text-left md:py-8"
                   >
-                    <span className={`font-serif text-base italic transition-colors ${isActive ? "text-gold" : "text-ivory-mute"}`}>
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
                     <span
                       className={`flex-1 font-serif text-5xl transition-all duration-500 md:text-6xl ${
                         isActive ? "translate-x-2 text-ivory" : "text-ivory/40 group-hover:text-ivory/70"

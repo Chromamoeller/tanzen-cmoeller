@@ -68,14 +68,13 @@ export default function Nav() {
       {open && (
         <div className="h-[calc(100dvh-76px)] overflow-y-auto border-t border-gold/15 bg-night px-6 pb-10 pt-6 animate-fadeIn lg:hidden">
           <ul>
-            {links.map((l, i) => (
+            {links.map((l) => (
               <li key={l.href} className="border-b border-ivory/10">
                 <a
                   href={l.href}
                   onClick={() => setOpen(false)}
                   className="flex items-baseline gap-5 py-5 font-serif text-4xl text-ivory active:text-gold"
                 >
-                  <span className="w-6 font-serif text-base italic text-gold">{String(i + 1).padStart(2, "0")}</span>
                   {l.label}
                 </a>
               </li>
