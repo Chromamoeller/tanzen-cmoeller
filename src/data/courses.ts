@@ -79,7 +79,7 @@ export const courseCategories: CourseCategory[] = [
         price: "170 €",
         duration: "pro Paar · 4x60 Minuten",
         features: [
-          "15.02. – 08.03.2027, montags 21:15 Uhr",
+          "15.02. – 08.03.2027, montags 20:15 Uhr",
           "Für Tänzer mit ersten Discofox-Kenntnissen",
           "Neue Figuren & mehr Variationen",
         ],
