@@ -1,78 +1,94 @@
-import { Sparkles, ChevronRight } from "lucide-react";
-import Bild from "../assets/Chris&JennyBearbeitet.jpg";
+import { ArrowDown } from "lucide-react";
+import Paar from "../assets/Chris&JennyBearbeitet.jpg";
+import { privateLessonMail } from "../lib/contact";
+
+const facts = [
+  { value: "15+", label: "Jahre Erfahrung" },
+  { value: "300+", label: "Paare begleitet" },
+  { value: "10", label: "Tanzstile" },
+  { value: "BDT", label: "Zertifizierter Tanzlehrer" },
+];
+
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
+    <section id="top" className="relative">
+      <div className="relative flex min-h-[100svh] items-end overflow-hidden">
+        {/* Vollbild-Foto mit dunklem Verlauf */}
         <img
-          src={Bild}
-          alt="Elegant dance studio"
-          className="w-full h-full object-cover"
+          src={Paar}
+          alt="Christian Möller tanzt mit Partnerin im roten Kleid"
+          className="absolute inset-0 h-full w-full object-cover object-[60%_30%] animate-slowZoom lg:left-auto lg:w-[64%] lg:object-[50%_28%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/90 via-indigo-900/80 to-pink-800/70"></div>
-      </div>
+        <div aria-hidden="true" className="absolute inset-0 bg-night/60 lg:bg-night/45" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-night via-night/60 to-night/20"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 hidden bg-gradient-to-r from-night/90 via-night/30 to-transparent lg:block"
+        />
 
-      {/* Content */}
-      <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-        <div className="mb-8 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href="#kurse"
-            className="group inline-flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full border border-white/20 transition-colors"
-          >
-            <Sparkles className="w-4 h-4 text-yellow-300" />
-            <span className="text-white/90 text-sm font-medium">
-              Hier startet deine Tanzreise
-            </span>
-            <ChevronRight className="w-4 h-4 text-white/70 transition-transform group-hover:translate-x-0.5" />
-          </a>
+        <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 pt-40 md:px-10 md:pb-24">
+          <div className="max-w-3xl">
+            <p className="eyebrow reveal">Privater Tanzunterricht in Neuried</p>
+            <h1 className="reveal mt-6 font-serif text-[3.4rem] font-normal leading-[0.98] text-ivory [transition-delay:100ms] sm:text-7xl lg:text-[6.5rem]">
+              Die Kunst,
+              <br />
+              <em className="text-gold-light">gemeinsam</em> zu tanzen.
+            </h1>
+            <p className="reveal mt-8 max-w-xl text-lg leading-relaxed text-ivory-soft [transition-delay:200ms] md:text-xl">
+              Ich bin Christian Möller, ausgebildeter Tanzlehrer im Berufsverband
+              Deutscher Tanzlehrer. Gesellschaftstanz, Discofox und Line Dance –
+              mit Ruhe, Stil und ganz in deinem Tempo.
+            </p>
+            <div className="reveal mt-10 flex flex-wrap gap-4 [transition-delay:300ms]">
+              <a href="#kurse" className="btn-gold">
+                Kurse entdecken
+              </a>
+              <a href={privateLessonMail} className="btn-line">
+                Privatstunde anfragen
+              </a>
+            </div>
+          </div>
 
           <a
             href="#linedance"
-            className="group inline-flex items-center gap-2 px-4 py-2 bg-amber-400/20 hover:bg-amber-400/30 backdrop-blur-sm rounded-full border border-amber-300/40 transition-colors"
+            className="reveal mt-14 inline-flex items-center gap-4 border-l border-wine-light pl-4 text-sm text-ivory-soft transition-colors [transition-delay:400ms] hover:text-ivory lg:absolute lg:bottom-24 lg:right-10 lg:mt-0"
           >
-            <span className="text-base leading-none">🤠</span>
-            <span className="text-white text-sm font-medium">
-              Neu: Line Dance Kurse 2027
+            <span>
+              <span className="eyebrow block !text-wine-light">Neu im Januar</span>
+              <span className="font-serif text-xl text-ivory">Line Dance &amp; Discofox ab 12.01.</span>
             </span>
-            <ChevronRight className="w-4 h-4 text-amber-200 transition-transform group-hover:translate-x-0.5" />
           </a>
         </div>
 
-        <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
-          Entdecke deine
-          <span className="bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 bg-clip-text text-transparent block">
-            Tanzwelt
-          </span>
-        </h1>
-
-        <p className="text-xl md:text-2xl text-white/80 mb-12 leading-relaxed max-w-2xl mx-auto">
-          Willkommen beim Privattanzlehrer Christian Möller! Ich bin
-          ausgebildeter Tanzlehrer im BDT – dem Berufsverband Deutscher
-          Tanzlehrer – Ich unterrichte seit mehreren Jahren leidenschaftlich
-          Gesellschaftstanz.
-        </p>
-
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-            <div className="text-3xl font-bold text-white mb-2">300+</div>
-            <div className="text-white/70">Glückliche Paare</div>
-          </div>
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-            <div className="text-3xl font-bold text-white mb-2">10</div>
-            <div className="text-white/70">Tanz Stile </div>
-          </div>
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-            <div className="text-3xl font-bold text-white mb-2">BDT</div>
-            <div className="text-white/70">Zertifiziert</div>
-          </div>
-        </div>
+        <a
+          href="#ueber-mich"
+          aria-label="Weiter nach unten"
+          className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-gold/70 transition-colors hover:text-gold md:block"
+        >
+          <ArrowDown className="h-5 w-5" strokeWidth={1.25} />
+        </a>
       </div>
 
-      {/* Floating Elements */}
-      <div className="absolute top-20 left-10 w-3 h-3 bg-pink-400 rounded-full animate-pulse"></div>
-      <div className="absolute top-40 right-20 w-2 h-2 bg-purple-400 rounded-full animate-pulse delay-1000"></div>
-      <div className="absolute bottom-32 left-20 w-4 h-4 bg-indigo-400 rounded-full animate-pulse delay-500"></div>
+      {/* Kennzahlen */}
+      <div className="border-y border-gold/15 bg-night-soft">
+        <dl className="mx-auto grid max-w-7xl grid-cols-2 px-5 md:grid-cols-4 md:px-10">
+          {facts.map((f, i) => (
+            <div
+              key={f.label}
+              className={`py-8 text-center md:py-10 ${i % 2 ? "border-l border-gold/15" : ""} ${
+                i === 2 ? "md:border-l" : ""
+              } ${i >= 2 ? "border-t border-gold/15 md:border-t-0" : ""}`}
+            >
+              <dt className="sr-only">{f.label}</dt>
+              <dd className="font-serif text-4xl text-gold md:text-5xl">{f.value}</dd>
+              <dd className="mt-2 text-[11px] uppercase tracking-[0.25em] text-ivory-mute">{f.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }

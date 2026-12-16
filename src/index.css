@@ -5,3 +5,69 @@
 html {
   scroll-behavior: smooth;
 }
+
+body {
+  @apply bg-night text-ivory font-sans font-light antialiased;
+}
+
+::selection {
+  @apply bg-gold text-night;
+}
+
+@layer components {
+  /* Kleine Versal-Überschrift mit weitem Buchstabenabstand */
+  .eyebrow {
+    @apply font-sans text-[11px] font-medium uppercase tracking-[0.32em] text-gold;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-3 px-8 py-4 text-[12px] font-medium uppercase tracking-[0.24em] transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-night;
+  }
+  .btn-gold {
+    @apply btn bg-gold text-night hover:bg-gold-light;
+  }
+  .btn-line {
+    @apply btn border border-ivory/30 text-ivory hover:border-gold hover:text-gold;
+  }
+
+  /* Haarlinie in Gold */
+  .hairline {
+    @apply h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent;
+  }
+
+  /* Bilderrahmen: feine Goldlinie mit Abstand */
+  .frame {
+    @apply relative;
+  }
+  .frame::after {
+    content: "";
+    @apply pointer-events-none absolute inset-3 border border-gold/40;
+  }
+}
+
+/* Sanftes Einblenden beim Scrollen */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 1s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-slowZoom {
+    animation: none;
+  }
+}
