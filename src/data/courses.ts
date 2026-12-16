@@ -85,6 +85,18 @@ export const courseCategories: CourseCategory[] = [
         ],
         availability: "free",
       },
+      {
+        id: "df-stufe-2-samstag",
+        name: "Discofox Stufe 2",
+        price: "170 €",
+        duration: "pro Paar · 4x60 Minuten",
+        features: [
+          "20.02. – 13.03.2027, samstags 19:00 Uhr",
+          "Für Tänzer mit ersten Discofox-Kenntnissen",
+          "Neue Figuren & mehr Variationen",
+        ],
+        availability: "free",
+      },
     ],
   },
   {
