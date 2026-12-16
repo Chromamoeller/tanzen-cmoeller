@@ -147,14 +147,27 @@ export default function Pricing() {
       accentText: "text-pink-700",
       offers: [
         {
-          id: "df-next-level",
-          flyer: FlyerDiscofox,
-          name: "Discofox Next Level",
+          id: "df-stufe-1",
+          name: "Discofox Stufe 1",
           price: "170 €",
           duration: "pro Paar · 4x60 Minuten",
           icon: <CalendarDays className="w-5 h-5" />,
           features: [
-            "12.01. – 02.02.2027, dienstags 21:15 Uhr",
+            "16.01. – 06.02.2027, samstags 19:00 Uhr",
+            "Für Einsteiger ohne Vorkenntnisse",
+            "Grundschritt & erste Figuren",
+          ],
+          availability: "free",
+        },
+        {
+          id: "df-next-level",
+          flyer: FlyerDiscofox,
+          name: "Discofox Stufe 2",
+          price: "170 €",
+          duration: "pro Paar · 4x60 Minuten",
+          icon: <CalendarDays className="w-5 h-5" />,
+          features: [
+            "15.02. – 08.03.2027, montags 21:15 Uhr",
             "Für Tänzer mit ersten Discofox-Kenntnissen",
             "Neue Figuren & mehr Variationen",
           ],
