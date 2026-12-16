@@ -3,12 +3,11 @@ import { X, ZoomIn, ArrowUpRight } from "lucide-react";
 import Solo from "../assets/SoloPose.jpg";
 import SectionHeading from "./SectionHeading";
 import AvailabilityBadge from "./AvailabilityBadge";
-import { lineDanceCourses, FlyerLineDance, FlyerDiscofox, LineDanceCourse } from "../data/courses";
+import { lineDanceCourses, FlyerLineDance, LineDanceCourse } from "../data/courses";
 import { mailto, PHONES } from "../lib/contact";
 
 const flyers = [
   { src: FlyerLineDance, alt: "Flyer Line Dance Anfängerkurs ab 12.01." },
-  { src: FlyerDiscofox, alt: "Flyer Discofox Weiterführender Kurs ab 12.01." },
 ];
 
 function signupHref(c: LineDanceCourse) {

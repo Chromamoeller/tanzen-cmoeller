@@ -1,8 +1,7 @@
 // Alle Kursdaten an einem Ort – hier Termine, Preise und Verfügbarkeit pflegen.
 import FlyerLineDance from "../assets/FlyerLineDanceJanuar.jpg";
-import FlyerDiscofox from "../assets/FlyerDiscofoxJanuar.webp";
 
-export { FlyerLineDance, FlyerDiscofox };
+export { FlyerLineDance };
 
 export type Availability = "free" | "few" | "full";
 
@@ -74,7 +73,6 @@ export const courseCategories: CourseCategory[] = [
       },
       {
         id: "df-next-level",
-        flyer: FlyerDiscofox,
         name: "Discofox Stufe 2",
         price: "170 €",
         duration: "pro Paar · 4x60 Minuten",
