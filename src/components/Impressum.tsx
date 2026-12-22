@@ -12,11 +12,11 @@ export default function Impressum() {
           Zurück zur Startseite
         </a>
 
-        <h1 className="font-serif text-5xl font-medium text-ivory mb-8">Impressum</h1>
+        <h1 className="font-serif text-[2.1rem] sm:text-5xl font-medium text-ivory mb-8">Impressum</h1>
 
         <div className="space-y-8 text-ivory-soft leading-relaxed">
           <div>
-            <h2 className="font-serif text-3xl font-medium text-ivory mb-3">
+            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ivory mb-3 hyphens-auto break-words">
               Angaben gemäß § 5 DDG
             </h2>
             <p>
@@ -34,7 +34,7 @@ export default function Impressum() {
           </div>
 
           <div>
-            <h2 className="font-serif text-3xl font-medium text-ivory mb-3">Kontakt</h2>
+            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ivory mb-3 hyphens-auto break-words">Kontakt</h2>
             <p>
               Telefon / WhatsApp: 0151&nbsp;40144251
               <br />
@@ -49,7 +49,7 @@ export default function Impressum() {
           </div>
 
           <div>
-            <h2 className="font-serif text-3xl font-medium text-ivory mb-3">
+            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ivory mb-3 hyphens-auto break-words">
               Berufshaftpflichtversicherung
             </h2>
             <p>
@@ -63,7 +63,7 @@ export default function Impressum() {
           </div>
 
           <div>
-            <h2 className="font-serif text-3xl font-medium text-ivory mb-3">
+            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ivory mb-3 hyphens-auto break-words">
               Redaktionell verantwortlich
             </h2>
             <p>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:</p>
@@ -77,7 +77,7 @@ export default function Impressum() {
           </div>
 
           <div>
-            <h2 className="font-serif text-3xl font-medium text-ivory mb-3">
+            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ivory mb-3 hyphens-auto break-words">
               Verbraucherstreitbeilegung / Universalschlichtungsstelle
             </h2>
             <p>
@@ -88,7 +88,7 @@ export default function Impressum() {
           </div>
 
           <div>
-            <h2 className="font-serif text-3xl font-medium text-ivory mb-3">
+            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ivory mb-3 hyphens-auto break-words">
               Haftung für Inhalte
             </h2>
             <p>
@@ -110,7 +110,7 @@ export default function Impressum() {
           </div>
 
           <div>
-            <h2 className="font-serif text-3xl font-medium text-ivory mb-3">
+            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ivory mb-3 hyphens-auto break-words">
               Haftung für Links
             </h2>
             <p>
@@ -132,7 +132,7 @@ export default function Impressum() {
           </div>
 
           <div>
-            <h2 className="font-serif text-3xl font-medium text-ivory mb-3">
+            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ivory mb-3 hyphens-auto break-words">
               Urheberrecht
             </h2>
             <p>
