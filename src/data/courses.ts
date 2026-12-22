@@ -105,6 +105,19 @@ export const courseCategories: CourseCategory[] = [
     subtitle: "Maßgeschneidert für besondere Anlässe",
     offers: [
       {
+        id: "ballfit",
+        name: "BallFit – Fürs Tanzparkett",
+        price: "69 €",
+        duration: "pro Paar · 3x60 Minuten",
+        schedule: "03.01. – 17.01.2027, sonntags 19:15 – 20:15 Uhr",
+        features: [
+          "Fit für den nächsten Ball",
+          "Die wichtigsten Gesellschaftstänze auffrischen",
+          "Sicher und entspannt auf dem Tanzparkett",
+        ],
+        availability: "free",
+      },
+      {
         id: "private",
         name: "Privatstunde",
         price: "100 €",
@@ -177,7 +190,7 @@ export const lineDanceCourses: LineDanceCourse[] = [
     dates: ["12.01.2027", "19.01.2027", "26.01.2027", "02.02.2027", "16.02.2027"],
     time: "20:00 – 21:00 Uhr",
     duration: "5x60 Minuten",
-    availability: "free",
+    availability: "full",
     hint: "Wichtig: Am 09.02.2027 kann kein Unterricht stattfinden.",
     price: "Kursgebühr: 85 € pro Person",
   },

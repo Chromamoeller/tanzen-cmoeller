@@ -17,7 +17,7 @@ export default function Hero() {
         <img
           src={Paar}
           alt="Christian Möller tanzt mit Partnerin im roten Kleid"
-          className="absolute inset-0 h-full w-full object-cover object-[60%_30%] animate-slowZoom lg:left-auto lg:w-[64%] lg:object-[50%_28%]"
+          className="absolute inset-0 h-full w-full object-cover object-[60%_30%] animate-slowZoom lg:left-auto lg:w-[64%] lg:object-[50%_28%] lg:[-webkit-mask-image:linear-gradient(to_right,transparent,black_40%)] lg:[mask-image:linear-gradient(to_right,transparent,black_40%)]"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-night/60 lg:bg-night/45" />
         <div

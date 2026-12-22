@@ -42,10 +42,6 @@ export default function Nav() {
           ))}
         </ul>
 
-        <a href="#kurse" className="btn-gold hidden !px-6 !py-3 lg:inline-flex">
-          Anmelden
-        </a>
-
         <button
           type="button"
           className="flex h-11 items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-ivory lg:hidden"

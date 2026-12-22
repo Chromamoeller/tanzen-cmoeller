@@ -103,7 +103,7 @@ export default function DanceStyles() {
   const current = danceStyles[active];
 
   return (
-    <section id="taenze" className="scroll-mt-20 border-t border-gold/15 bg-night-soft py-24 md:py-36">
+    <section id="taenze" className="scroll-mt-20 bg-[linear-gradient(to_bottom,theme(colors.night.DEFAULT)_0%,theme(colors.night.soft)_18%,theme(colors.night.soft)_75%,theme(colors.night.DEFAULT)_100%)] py-24 md:py-36">
       <div className="mx-auto max-w-7xl px-5 md:px-10">
         <SectionHeading
           label="Repertoire"

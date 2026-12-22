@@ -96,7 +96,7 @@ export default function LineDance() {
     <>
       <section
         id="linedance"
-        className="relative scroll-mt-20 overflow-hidden border-t border-gold/15 bg-gradient-to-b from-wine-deep via-night-soft to-night py-24 md:py-36"
+        className="relative scroll-mt-20 overflow-hidden bg-[linear-gradient(to_bottom,theme(colors.night.DEFAULT)_0%,theme(colors.wine.deep)_22%,theme(colors.night.soft)_70%,theme(colors.night.DEFAULT)_100%)] py-24 md:py-36"
       >
         <div className="mx-auto max-w-7xl px-5 md:px-10">
           <div className="grid grid-cols-1 items-end gap-14 lg:grid-cols-12 lg:gap-20">
