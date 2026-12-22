@@ -6,6 +6,9 @@ import { registrationMail } from "../lib/contact";
 
 /** Ein Angebot als Zeile auf der „Karte“: Name – Punktlinie – Preis. */
 function OfferRow({ offer }: { offer: CourseOffer }) {
+  const points = offer.schedule ? [offer.schedule, ...offer.features] : offer.features;
+  // Termin mitgeben, damit gleichnamige Kurse in der Mail unterscheidbar sind.
+  const mailLabel = offer.schedule ? `${offer.name} (${offer.schedule})` : offer.name;
   return (
     <article className="group border-b border-gold/15 py-8 last:border-b-0 md:py-10">
       <div className="flex items-baseline gap-4">
@@ -21,7 +24,7 @@ function OfferRow({ offer }: { offer: CourseOffer }) {
       <p className="mt-1 text-right text-[11px] uppercase tracking-[0.2em] text-ivory-mute sm:text-left">{offer.duration}</p>
 
       <ul className="mt-5 grid grid-cols-1 gap-x-10 gap-y-2 text-[15px] text-ivory-soft sm:grid-cols-2">
-        {offer.features.map((f) => (
+        {points.map((f) => (
           <li key={f} className="flex gap-3">
             <span className="mt-[0.7em] h-px w-3 shrink-0 bg-gold/60" />
             {f}
@@ -31,7 +34,7 @@ function OfferRow({ offer }: { offer: CourseOffer }) {
 
       <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
         <a
-          href={registrationMail(offer.name)}
+          href={registrationMail(mailLabel)}
           className="inline-flex items-center gap-2 border-b border-gold pb-1 text-[12px] uppercase tracking-[0.24em] text-gold transition-colors hover:border-ivory hover:text-ivory"
         >
           {offer.id === "private" ? "Termin anfragen" : "Jetzt anmelden"}

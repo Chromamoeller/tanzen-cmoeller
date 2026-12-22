@@ -20,6 +20,8 @@ export interface CourseOffer {
   name: string;
   price: string;
   duration: string;
+  /** Termin – erscheint als erster Punkt und in der Anmeldemail. */
+  schedule?: string;
   features: string[];
   popular?: boolean;
   availability?: Availability;
@@ -44,8 +46,8 @@ export const courseCategories: CourseCategory[] = [
         name: "Gesellschaftstanz (Chachacha, Tango etc.)",
         price: "170 €",
         duration: "pro Paar · 4x60 Minuten",
+        schedule: "Sonntag, 18:00 Uhr",
         features: [
-          "Sonntag, 18:00 Uhr",
           "Einstieg immer möglich",
           "Mehr Spaß durch gemeinsame Erlebnisse",
           "Motivation durch die Energie der Gruppe",
@@ -64,8 +66,8 @@ export const courseCategories: CourseCategory[] = [
         name: "Discofox Stufe 1",
         price: "170 €",
         duration: "pro Paar · 4x60 Minuten",
+        schedule: "16.01. – 06.02.2027, samstags 19:00 Uhr",
         features: [
-          "16.01. – 06.02.2027, samstags 19:00 Uhr",
           "Für Einsteiger ohne Vorkenntnisse",
           "Grundschritt & erste Figuren",
         ],
@@ -76,8 +78,8 @@ export const courseCategories: CourseCategory[] = [
         name: "Discofox Stufe 2",
         price: "170 €",
         duration: "pro Paar · 4x60 Minuten",
+        schedule: "15.02. – 08.03.2027, montags 20:15 Uhr",
         features: [
-          "15.02. – 08.03.2027, montags 20:15 Uhr",
           "Für Tänzer mit ersten Discofox-Kenntnissen",
           "Neue Figuren & mehr Variationen",
         ],
@@ -88,8 +90,8 @@ export const courseCategories: CourseCategory[] = [
         name: "Discofox Stufe 2",
         price: "170 €",
         duration: "pro Paar · 4x60 Minuten",
+        schedule: "20.02. – 13.03.2027, samstags 19:00 Uhr",
         features: [
-          "20.02. – 13.03.2027, samstags 19:00 Uhr",
           "Für Tänzer mit ersten Discofox-Kenntnissen",
           "Neue Figuren & mehr Variationen",
         ],
